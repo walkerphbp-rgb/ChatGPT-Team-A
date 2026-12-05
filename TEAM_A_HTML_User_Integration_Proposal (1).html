@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Concept proposal for a browser-based ChatGPT Team A user interface and future Company Profiles & Workflow-to-Markdown Builder module.">
+<title>ChatGPT Team A | User Integration &amp; Future Module Proposal</title>
+<style>
+:root{color-scheme:dark;--bg:#081426;--panel:#10243d;--panel2:#142d49;--line:#294765;--ink:#eef5ff;--muted:#a9bdd2;--blue:#48a8ff;--green:#48d597;--amber:#ffc66d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#071222,#0c1e34 55%,#102944);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#7cc4ff;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#0b1b2e;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:#cfe6ff}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 52px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:0}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.sub{color:var(--muted);max-width:740px;margin:12px 0 0}
+.tag{border:1px solid #3973a3;border-radius:999px;padding:7px 12px;color:#bfe1ff;font-size:.85rem}
+.notice{margin:22px 0;padding:14px 16px;border:1px solid #8d6a31;background:#382b17;border-radius:12px;color:#ffe2ad}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card h2{font-size:1.15rem;margin:0 0 12px}
+.card h3{font-size:.98rem;margin:14px 0 6px;color:#bfe1ff}
+.wide{grid-column:span 8}.side{grid-column:span 4}.half{grid-column:span 6}.third{grid-column:span 4}.full{grid-column:span 12}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{padding:13px;border-radius:12px;background:#0b1b2e;border:1px solid var(--line)}
+.kpi strong{display:block;font-size:1.35rem}
+.kpi span{font-size:.82rem;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{padding:13px 10px;border-radius:12px;background:#0b1b2e;border:1px solid var(--line);text-align:center}
+.step b{display:block;color:#a9d8ff;margin-bottom:5px}
+.subgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+.subcard{padding:14px;border-radius:12px;background:#0b1b2e;border:1px solid var(--line)}
+.subcard h3{margin-top:0}
+ul{padding-left:20px;margin:8px 0;color:#d6e4f2}
+li{margin:7px 0}
+.muted{color:var(--muted)}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.78rem;background:#183e37;color:#a9f0d0;border:1px solid #2d735e}
+.pill.warn{background:#382b17;color:#ffe2ad;border-color:#8d6a31}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.node{padding:9px 12px;border:1px solid #3b6488;border-radius:9px;background:#0b1b2e}
+.node small{display:block;color:var(--muted);font-size:.8rem}
+.arrow{color:var(--blue);font-weight:800}
+.table-wrap{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:#0b1b2e;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#09192b;color:#bfe1ff;font-size:.9rem}
+tr:last-child td{border-bottom:0}
+button{background:#1767a9;color:white;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{background:#243b55;border:1px solid #49627c}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.output{margin-top:12px;padding:12px;background:#09192b;border:1px solid var(--line);border-radius:10px;min-height:50px;color:#cfe3f8}
+.divider{margin-top:26px;padding-top:8px;border-top:1px solid var(--line)}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.86rem}
+@media(max-width:760px){
+  .wide,.side,.half,.third,.full{grid-column:span 12}
+  .steps,.subgrid{grid-template-columns:repeat(2,1fr)}
+  .kpis{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .steps,.subgrid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">Concept · User integration &amp; future module</div>
+    <h1>ChatGPT Team A</h1>
+    <p class="sub">A browser-based front door for project status, review evidence and approved tools, plus a proposed separate future module for Company Profiles &amp; Workflow-to-Markdown Documentation.</p>
+  </div>
+  <span class="tag">Proposal only · Not connected</span>
+</header>
+
+<div class="notice"><strong>Important:</strong> This is a static interface concept. The figures, status examples and future module specifications below are illustrative proposals only — not implementation authorisation. This file does not connect to GitHub, a database or Netlify, and it cannot run checks or change project files. Team B and COS_package are other projects of the repository owner; this page does not connect to them either.</div>
+
+<section class="grid" aria-label="Core dashboard concept">
+  <article class="card wide">
+    <h2>Project overview</h2>
+    <div class="kpis">
+      <div class="kpi"><strong>5+</strong><span>Research and governance documents</span></div>
+      <div class="kpi"><strong>4</strong><span>Sequential specialist roles</span></div>
+      <div class="kpi"><strong>$0</strong><span>Target initial operating-cost approach</span></div>
+    </div>
+    <p class="muted">The initial dashboard would summarise verified project state, with a visible source and timestamp for each live status once a backend is authorised and implemented.</p>
+  </article>
+
+  <article class="card side">
+    <h2>Evidence status</h2>
+    <p><span class="pill">Example display</span></p>
+    <ul>
+      <li>Repository review — awaiting live evidence</li>
+      <li>Implementation — not authorised by this page</li>
+      <li>Tests — show PASS / FAIL / NOT RUN / INCONCLUSIVE</li>
+      <li>Owner decision — required for consequential actions</li>
+    </ul>
+  </article>
+
+  <article class="card full">
+    <h2>Team A review workflow</h2>
+    <div class="steps">
+      <div class="step"><b>01 · Auditor</b>Inspect repository and evidence</div>
+      <div class="step"><b>02 · Planner</b>Define smallest safe next step</div>
+      <div class="step"><b>03 · Verifier</b>Check authorised tests and results</div>
+      <div class="step"><b>04 · Reviewer</b>Review security and handover</div>
+    </div>
+    <p class="muted">The roles are structured workflows performed sequentially, not autonomous agents or separate execution environments.</p>
+  </article>
+
+  <article class="card half">
+    <h2>Proposed user tools (initial scope)</h2>
+    <ul>
+      <li>Read project summary and current milestone</li>
+      <li>Open the public Team A GitHub repository: <a href="https://github.com/walkerphbp-rgb/ChatGPT-Team-A" target="_blank" rel="noopener noreferrer">walkerphbp-rgb/ChatGPT-Team-A</a></li>
+      <li>View evidence labels and review findings</li>
+      <li>Read proposed next actions and approval requirements</li>
+      <li>Open static guides and HTML reference pages</li>
+    </ul>
+  </article>
+
+  <article class="card half">
+    <h2>Integration outline (initial scope)</h2>
+    <div class="flow"><span class="node">User browser</span><span class="arrow">→</span><span class="node">Static HTML</span><span class="arrow">→</span><span class="node">Netlify hosting</span></div>
+    <p class="muted">Optional future data path, only after review and approval:</p>
+    <div class="flow"><span class="node">Approved read-only API</span><span class="arrow">→</span><span class="node">Dashboard data</span></div>
+    <p class="muted">Do not put tokens, passwords or private keys in browser-side HTML or JavaScript. Keep secrets server-side.</p>
+  </article>
+
+  <article class="card third">
+    <h2>Access and security</h2>
+    <ul>
+      <li>Public information only by default</li>
+      <li>Read-only access where possible</li>
+      <li>No credentials in client code</li>
+      <li>Explicit approval for writes</li>
+    </ul>
+  </article>
+
+  <article class="card third">
+    <h2>Hosting approach</h2>
+    <ul>
+      <li>Static HTML/CSS/JS</li>
+      <li>Responsive browser interface</li>
+      <li>Netlify is the preferred hosting candidate</li>
+      <li>Free-tier suitability to be checked before use</li>
+    </ul>
+  </article>
+
+  <article class="card third">
+    <h2>Suggested next milestone</h2>
+    <ul>
+      <li>Approve the screen layout</li>
+      <li>Define exact data sources</li>
+      <li>Review access boundaries</li>
+      <li>Only then plan a deployment</li>
+    </ul>
+  </article>
+</section>
+
+<div class="divider"></div>
+
+<section class="grid" aria-label="Future module proposal">
+  <article class="card full">
+    <p><span class="pill warn">Future module · Separate scope · Not authorised</span></p>
+    <h2>Future Module: Company Profiles &amp; Workflow-to-Markdown Builder</h2>
+    <p class="muted">Recommended to be recorded in the Team A research documents as a <strong>separate future web-app capability</strong>, not part of the initial Team A engineering workflow. New web-app users could create and maintain Markdown (<code>.md</code>) documents without needing to edit files manually.</p>
+
+    <div class="subgrid">
+      <div class="subcard">
+        <h3>1. Company profiles</h3>
+        <ul>
+          <li>Company name and description</li>
+          <li>Departments and teams</li>
+          <li>Roles and responsibilities</li>
+          <li>Company policies and operating principles</li>
+        </ul>
+      </div>
+      <div class="subcard">
+        <h3>2. Workflow builder</h3>
+        <ul>
+          <li>Create step-by-step business workflows</li>
+          <li>Define responsibilities and approval stages</li>
+          <li>Record inputs, outputs and expected results</li>
+          <li>Document exceptions and escalation procedures</li>
+        </ul>
+      </div>
+      <div class="subcard">
+        <h3>3. Markdown document generator</h3>
+        <ul>
+          <li>Generate downloadable <code>.md</code> files</li>
+          <li>Edit and preview Markdown safely</li>
+          <li>Save document versions</li>
+          <li>Export company profiles and workflows</li>
+        </ul>
+      </div>
+      <div class="subcard">
+        <h3>4. User workspace</h3>
+        <ul>
+          <li>Each company has its own profile and documents</li>
+          <li>Users can manage their own permitted content</li>
+          <li>Role-based access introduced when required</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="card full">
+    <h2>Proposed module architecture</h2>
+    <div class="flow">
+      <span class="node">New web-app user</span><span class="arrow">→</span>
+      <span class="node">Company workspace</span><span class="arrow">→</span>
+      <span class="node">Company profile<small>Departments, roles, policies</small></span><span class="arrow">+</span>
+      <span class="node">Workflow builder<small>Steps, approvals, responsibilities</small></span><span class="arrow">→</span>
+      <span class="node">Markdown generator<small>Create · Edit · Preview · Export</small></span><span class="arrow">→</span>
+      <span class="node">Documentation library<small>Versioned .md documents</small></span>
+    </div>
+    <p class="muted"><strong>Scope boundary:</strong> Unlike the static read-only Team A overview above, multi-company workspaces and versioned document storage require authenticated sessions, server-side persistence and tenant isolation.</p>
+  </article>
+
+  <article class="card wide">
+    <h2>Proposed phased rollout</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Proposed scope</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Phase 1</strong></td><td>Company profile creation</td></tr>
+          <tr><td><strong>Phase 2</strong></td><td>Workflow builder</td></tr>
+          <tr><td><strong>Phase 3</strong></td><td>Markdown generation and editing</td></tr>
+          <tr><td><strong>Phase 4</strong></td><td>Document library and version history</td></tr>
+          <tr><td><strong>Phase 5</strong></td><td>Optional GitHub integration (server-side, least-privilege access, explicit owner confirmation before each branch, commit or pull request)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card side">
+    <h2>Multi-company prerequisites</h2>
+    <p><span class="pill warn">Required before Phase 1 build</span></p>
+    <ul>
+      <li>Strict company separation and tenant isolation</li>
+      <li>Authentication, RBAC and document ownership</li>
+      <li>Audit logs and company invite/removal flows</li>
+      <li>Data privacy controls before multi-company use</li>
+      <li>XSS sanitisation for Markdown preview rendering</li>
+      <li>Traceable document versioning, file-size limits and safe export filenames</li>
+      <li>Server-side, least-privilege credential handling for Phase 5 GitHub export</li>
+      <li>Hosting &amp; storage cost re-verification beyond <code>$0</code> static tier</li>
+    </ul>
+  </article>
+
+  <article class="card full">
+    <h2>Interaction preview</h2>
+    <p class="muted">These buttons demonstrate local page behaviour only; they do not trigger real project actions or connect to any backend.</p>
+    <div class="actions">
+      <button type="button" id="statusBtn">Show sample status</button>
+      <button type="button" class="secondary" id="rulesBtn">Show approval rules</button>
+      <button type="button" class="secondary" id="moduleBtn">Show future module boundary</button>
+    </div>
+    <div class="output" id="preview" role="status" aria-live="polite">Select a preview action.</div>
+  </article>
+</section>
+
+<footer>
+  <strong>ChatGPT Team A — Plan · Verify · Deliver</strong><br>
+  Repository target: <a href="https://github.com/walkerphbp-rgb/ChatGPT-Team-A" target="_blank" rel="noopener noreferrer">https://github.com/walkerphbp-rgb/ChatGPT-Team-A</a><br>
+  Prepared as a research proposal (including <em>Future Module: Company Profiles &amp; Workflow-to-Markdown Builder</em>). No deployment, backend integration, repository modification or external action is performed by this file.
+</footer>
+</main>
+<script>
+const output = document.getElementById('preview');
+document.getElementById('statusBtn').addEventListener('click', () => {
+  output.textContent = 'SAMPLE ONLY — Repository review: awaiting live evidence. Implementation: not authorised. Tests: NOT RUN. Owner decision: required for consequential actions.';
+});
+document.getElementById('rulesBtn').addEventListener('click', () => {
+  output.textContent = 'Approval boundary — no commits, pushes, merges, deployments, production access, credential handling or paid services without explicit owner approval.';
+});
+document.getElementById('moduleBtn').addEventListener('click', () => {
+  output.textContent = 'FUTURE MODULE PROPOSAL — Company Profiles & Workflow-to-Markdown Builder (Phases 1–5) is recorded as a separate future scope only. Company separation, RBAC, ownership, privacy and XSS-safe Markdown preview must be designed before implementation authorisation.';
+});
+</script>
+</body>
+</html>
