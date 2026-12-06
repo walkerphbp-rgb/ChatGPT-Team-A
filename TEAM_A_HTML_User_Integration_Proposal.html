@@ -82,9 +82,9 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;color:v
   <article class="card wide">
     <h2>Project overview</h2>
     <div class="kpis">
-      <div class="kpi"><strong>5+</strong><span>Research and governance documents</span></div>
-      <div class="kpi"><strong>4</strong><span>Sequential specialist roles</span></div>
-      <div class="kpi"><strong>$0</strong><span>Target initial operating-cost approach</span></div>
+      <div class="kpi"><strong>5+</strong><span>Illustrative figure · Research and governance documents</span></div>
+      <div class="kpi"><strong>4</strong><span>Illustrative figure · Sequential specialist roles</span></div>
+      <div class="kpi"><strong>$0</strong><span>Illustrative target only · Not a verified operating cost</span></div>
     </div>
     <p class="muted">The initial dashboard would summarise verified project state, with a visible source and timestamp for each live status once a backend is authorised and implemented.</p>
   </article>
@@ -202,7 +202,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;color:v
         <ul>
           <li>Each company has its own profile and documents</li>
           <li>Users can manage their own permitted content</li>
-          <li>Role-based access introduced when required</li>
+          <li>Authentication, tenant isolation, document ownership and minimum required RBAC must be designed before Phase 1 implementation; advanced permissions may be phased in later</li>
         </ul>
       </div>
     </div>
@@ -218,7 +218,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;color:v
       <span class="node">Markdown generator<small>Create · Edit · Preview · Export</small></span><span class="arrow">→</span>
       <span class="node">Documentation library<small>Versioned .md documents</small></span>
     </div>
-    <p class="muted"><strong>Scope boundary:</strong> Unlike the static read-only Team A overview above, multi-company workspaces and versioned document storage require authenticated sessions, server-side persistence and tenant isolation.</p>
+    <p class="muted"><strong>Scope boundary:</strong> Unlike the static read-only Team A overview above, multi-company workspaces and versioned document storage require authenticated sessions, server-side persistence, tenant isolation, document ownership and minimum required RBAC designed before Phase 1 implementation (advanced permissions may be phased in later).</p>
   </article>
 
   <article class="card wide">
@@ -226,7 +226,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;color:v
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Stage</th><th>Proposed scope</th></tr>
+          <tr><th scope="col">Stage</th><th scope="col">Proposed scope</th></tr>
         </thead>
         <tbody>
           <tr><td><strong>Phase 1</strong></td><td>Company profile creation</td></tr>
@@ -244,7 +244,7 @@ footer{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;color:v
     <p><span class="pill warn">Required before Phase 1 build</span></p>
     <ul>
       <li>Strict company separation and tenant isolation</li>
-      <li>Authentication, RBAC and document ownership</li>
+      <li>Authentication, tenant isolation, document ownership and the minimum required RBAC model must be designed before Phase 1 implementation; advanced permissions may be phased in later</li>
       <li>Audit logs and company invite/removal flows</li>
       <li>Data privacy controls before multi-company use</li>
       <li>XSS sanitisation for Markdown preview rendering</li>
